@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Workspace {
 
- WorkspaceId get id; WorkspaceName get name;
+ WorkspaceId get id; WorkspaceName get name; WorkspacePath get path;
 /// Create a copy of Workspace
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $WorkspaceCopyWith<Workspace> get copyWith => _$WorkspaceCopyWithImpl<Workspace>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Workspace&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Workspace&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.path, path) || other.path == path));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name);
+int get hashCode => Object.hash(runtimeType,id,name,path);
 
 @override
 String toString() {
-  return 'Workspace(id: $id, name: $name)';
+  return 'Workspace(id: $id, name: $name, path: $path)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $WorkspaceCopyWith<$Res>  {
   factory $WorkspaceCopyWith(Workspace value, $Res Function(Workspace) _then) = _$WorkspaceCopyWithImpl;
 @useResult
 $Res call({
- WorkspaceId id, WorkspaceName name
+ WorkspaceId id, WorkspaceName name, WorkspacePath path
 });
 
 
@@ -62,11 +62,12 @@ class _$WorkspaceCopyWithImpl<$Res>
 
 /// Create a copy of Workspace
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? path = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as WorkspaceId,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as WorkspaceName,
+as WorkspaceName,path: null == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
+as WorkspacePath,
   ));
 }
 
@@ -151,10 +152,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( WorkspaceId id,  WorkspaceName name)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( WorkspaceId id,  WorkspaceName name,  WorkspacePath path)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Workspace() when $default != null:
-return $default(_that.id,_that.name);case _:
+return $default(_that.id,_that.name,_that.path);case _:
   return orElse();
 
 }
@@ -172,10 +173,10 @@ return $default(_that.id,_that.name);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( WorkspaceId id,  WorkspaceName name)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( WorkspaceId id,  WorkspaceName name,  WorkspacePath path)  $default,) {final _that = this;
 switch (_that) {
 case _Workspace():
-return $default(_that.id,_that.name);case _:
+return $default(_that.id,_that.name,_that.path);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -192,10 +193,10 @@ return $default(_that.id,_that.name);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( WorkspaceId id,  WorkspaceName name)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( WorkspaceId id,  WorkspaceName name,  WorkspacePath path)?  $default,) {final _that = this;
 switch (_that) {
 case _Workspace() when $default != null:
-return $default(_that.id,_that.name);case _:
+return $default(_that.id,_that.name,_that.path);case _:
   return null;
 
 }
@@ -207,11 +208,12 @@ return $default(_that.id,_that.name);case _:
 
 
 class _Workspace implements Workspace {
-  const _Workspace({required this.id, required this.name});
+  const _Workspace({required this.id, required this.name, required this.path});
   
 
 @override final  WorkspaceId id;
 @override final  WorkspaceName name;
+@override final  WorkspacePath path;
 
 /// Create a copy of Workspace
 /// with the given fields replaced by the non-null parameter values.
@@ -223,16 +225,16 @@ _$WorkspaceCopyWith<_Workspace> get copyWith => __$WorkspaceCopyWithImpl<_Worksp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Workspace&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Workspace&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.path, path) || other.path == path));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name);
+int get hashCode => Object.hash(runtimeType,id,name,path);
 
 @override
 String toString() {
-  return 'Workspace(id: $id, name: $name)';
+  return 'Workspace(id: $id, name: $name, path: $path)';
 }
 
 
@@ -243,7 +245,7 @@ abstract mixin class _$WorkspaceCopyWith<$Res> implements $WorkspaceCopyWith<$Re
   factory _$WorkspaceCopyWith(_Workspace value, $Res Function(_Workspace) _then) = __$WorkspaceCopyWithImpl;
 @override @useResult
 $Res call({
- WorkspaceId id, WorkspaceName name
+ WorkspaceId id, WorkspaceName name, WorkspacePath path
 });
 
 
@@ -260,11 +262,12 @@ class __$WorkspaceCopyWithImpl<$Res>
 
 /// Create a copy of Workspace
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? path = null,}) {
   return _then(_Workspace(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as WorkspaceId,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as WorkspaceName,
+as WorkspaceName,path: null == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
+as WorkspacePath,
   ));
 }
 

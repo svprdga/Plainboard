@@ -6,19 +6,21 @@ class WorkspaceName {
 
   factory WorkspaceName(String input) {
     final trimmed = input.trim();
-    
+
     if (trimmed.isEmpty) {
       throw ArgumentError('WorkspaceName cannot be empty');
     }
-    
+
     if (trimmed.length < minLength) {
-      throw ArgumentError('WorkspaceName must be at least $minLength character long');
+      throw ArgumentError(
+        'WorkspaceName must be at least $minLength character long',
+      );
     }
-    
+
     if (trimmed.length > maxLength) {
       throw ArgumentError('WorkspaceName cannot exceed $maxLength characters');
     }
-    
+
     return WorkspaceName._(trimmed);
   }
 
@@ -27,7 +29,7 @@ class WorkspaceName {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-          (other is WorkspaceName && other.value == value);
+      (other is WorkspaceName && other.value == value);
 
   @override
   int get hashCode => value.hashCode;

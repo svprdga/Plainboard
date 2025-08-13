@@ -2,7 +2,7 @@ import 'package:uuid/uuid.dart';
 
 class WorkspaceId {
   static const _uuid = Uuid();
-  
+
   final String value;
 
   factory WorkspaceId() {
@@ -13,8 +13,7 @@ class WorkspaceId {
 
   @override
   bool operator ==(Object other) =>
-      identical(this, other) ||
-          (other is WorkspaceId && other.value == value);
+      identical(this, other) || (other is WorkspaceId && other.value == value);
 
   @override
   int get hashCode => value.hashCode;
